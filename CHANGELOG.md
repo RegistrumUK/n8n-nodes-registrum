@@ -1,3 +1,9 @@
+## 0.2.1
+
+No functional change. The tests no longer import `node:fs`/`node:path` or use `__dirname`
+(they load files through Vite instead), because n8n's package scanner flags those even in test
+files and ignores inline `eslint-disable` comments, which got 0.2.0 rejected.
+
 ## 0.2.0
 
 - Credential: new **Email (60-day free trial)** access mode. The email is exchanged for a trial

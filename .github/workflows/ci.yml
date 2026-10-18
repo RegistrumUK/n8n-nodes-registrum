@@ -30,6 +30,11 @@ jobs:
       - name: Run lint
         run: 'npm run lint'
 
+      # n8n's scanner ignores inline eslint-disable comments; a file that only passes
+      # because of one gets the release rejected (0.2.0 was). Lint the way it does.
+      - name: Lint as n8n's scanner does
+        run: 'npx eslint --no-inline-config .'
+
       - name: Run build
         run: 'npm run build'
 

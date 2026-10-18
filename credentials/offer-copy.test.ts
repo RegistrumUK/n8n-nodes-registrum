@@ -1,6 +1,4 @@
-/* eslint-disable @n8n/community-nodes/no-restricted-imports, @n8n/community-nodes/no-restricted-globals -- a test, excluded from dist; it must read the shipped copy from disk */
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+/// <reference types="vite/client" />
 import { describe, expect, it } from 'vitest';
 import { TRIAL_DAYS } from './trial';
 
@@ -9,30 +7,26 @@ import { TRIAL_DAYS } from './trial';
  * said 14. Customer-visible text may state the trial length only via TRIAL_DAYS, and must
  * never type a call quota. No network on purpose - the live value is checked by hand/CI of
  * the API repo; this test only stops the two from drifting inside this package.
+ *
+ * Files are loaded through Vite rather than node:fs: n8n's package scanner rejects node:fs,
+ * node:path and __dirname even in tests, and ignores inline eslint-disable comments (0.2.0
+ * was rejected for exactly that).
  */
-const ROOT = join(__dirname, '..');
-const SELF = 'credentials/offer-copy.test.ts';
+const RAW = import.meta.glob<string>(
+	['../README.md', '../CHANGELOG.md', './**/*.{ts,json}', '../nodes/**/*.{ts,json}', '!./**/*.test.ts', '!../nodes/**/*.test.ts'],
+	{ query: '?raw', import: 'default', eager: true },
+);
 const TRIAL_FILE = 'credentials/trial.ts';
 
-function walk(dir: string, out: string[] = []): string[] {
-	for (const name of readdirSync(dir)) {
-		const p = join(dir, name);
-		if (statSync(p).isDirectory()) walk(p, out);
-		else out.push(p);
-	}
-	return out;
+/** Glob keys are relative to this file; report them relative to the package root. */
+function repoPath(key: string): string {
+	return key.startsWith('../') ? key.slice(3) : `credentials/${key.slice(2)}`;
 }
 
 function copyFiles(): { file: string; lines: string[] }[] {
-	const files = [join(ROOT, 'README.md'), join(ROOT, 'CHANGELOG.md')];
-	for (const d of ['credentials', 'nodes']) {
-		for (const p of walk(join(ROOT, d))) {
-			if (/\.(ts|json)$/.test(p) && !/\.test\.ts$/.test(p)) files.push(p);
-		}
-	}
-	return files
-		.map((f) => ({ file: relative(ROOT, f).split(sep).join('/'), lines: readFileSync(f, 'utf8').split('\n') }))
-		.filter((f) => f.file !== SELF && f.file !== TRIAL_FILE);
+	return Object.entries(RAW)
+		.map(([key, text]) => ({ file: repoPath(key), lines: text.split('\n') }))
+		.filter((f) => f.file !== TRIAL_FILE);
 }
 
 const HOWTO =
@@ -42,6 +36,13 @@ const HOWTO =
 	'Never type a call quota or price - link to /v1/plans instead.';
 
 describe('offer copy', () => {
+	it('loads the copy it checks (an empty glob would pass every test below)', () => {
+		const files = copyFiles().map((f) => f.file);
+		expect(files).toEqual(expect.arrayContaining(['README.md', 'CHANGELOG.md', 'credentials/RegistrumApi.credentials.ts']));
+		expect(files.some((f) => f.startsWith('nodes/'))).toBe(true);
+		expect(files.some((f) => f.endsWith('.test.ts'))).toBe(false);
+	});
+
 	it('states no day count other than TRIAL_DAYS', () => {
 		const bad: string[] = [];
 		for (const { file, lines } of copyFiles()) {
@@ -66,7 +67,7 @@ describe('offer copy', () => {
 	});
 
 	it('the credential copy mentions the trial length from the constant', () => {
-		const src = readFileSync(join(ROOT, 'credentials/RegistrumApi.credentials.ts'), 'utf8');
+		const src = RAW['./RegistrumApi.credentials.ts'];
 		expect(src).toContain('${TRIAL_DAYS}');
 	});
 });

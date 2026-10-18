@@ -1,13 +1,15 @@
-/* eslint-disable @n8n/community-nodes/no-restricted-imports, @n8n/community-nodes/no-restricted-globals -- a test, excluded from dist; it must read the workflow from disk */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+/// <reference types="vite/client" />
 import { describe, expect, it } from 'vitest';
 
 /**
  * Guard tests only protect us if CI runs them and a red default branch is heard
  * (vdmeu/CH-Api#169, #174). This asserts the workflow still does both.
  */
-const CI = readFileSync(join(__dirname, '..', '.github', 'workflows', 'ci.yml'), 'utf8');
+// Loaded through Vite rather than node:fs: n8n's package scanner rejects node:fs, node:path and
+// __dirname even in tests, and ignores inline eslint-disable comments (0.2.0 was rejected).
+const CI = Object.values(
+	import.meta.glob<string>('../.github/workflows/ci.yml', { query: '?raw', import: 'default', eager: true }),
+)[0];
 
 describe('ci.yml', () => {
 	it('runs npm test', () => {
