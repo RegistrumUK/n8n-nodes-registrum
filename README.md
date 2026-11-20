@@ -50,7 +50,7 @@ All operations are on the **Company** resource.
 | Get Financials | Accounts parsed from the filed iXBRL |
 | Get Identity Verification Status | Who has verified under ECCTA, and the per-person deadline for those who have not |
 
-Company numbers are zero-padded for you, so `445790` and `00445790` both work.
+Company numbers are zero-padded for you, so `2770940` and `02770940` both work.
 
 ## Two things worth knowing about the data
 

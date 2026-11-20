@@ -54,7 +54,7 @@ Stay on the same node and change **Operation** between runs - it saves re-adding
 
 | Time | Operation | Input | What to hold on |
 |---|---|---|---|
-| 1:03 | Search | Query `tesco` | the list of Tesco companies |
+| 1:03 | Search | Query `rebellion developments` | Rebellion Developments Limited first |
 | 1:15 | Get Ownership Chain | `02580031` (Nando's Chickenland) | the chain: four companies deep, ending at a named individual (`terminal: true`) |
 | 1:30 | Get Financials | `00034603` (Gloucester Rugby) | turnover 13,438,261 - it sits below the data-quality block, so **scroll the output panel down** to it; the first screen is metadata |
 | 1:44 | Get Identity Verification Status | `03127254` | seven directors, all pending, deadline 2026-12-01 |

@@ -142,9 +142,9 @@ export const companyDescription: INodeProperties[] = [
 		required: true,
 		displayOptions: { show: showForCompanyNumberOperations },
 		default: '',
-		placeholder: '00445790',
+		placeholder: '02770940',
 		description:
-			'The Companies House company number. Numeric-only numbers are zero-padded to eight digits, so 445790 and 00445790 both work.',
+			'The Companies House company number. Numeric-only numbers are zero-padded to eight digits, so 2770940 and 02770940 both work.',
 	},
 	{
 		displayName: 'Query',
@@ -153,7 +153,7 @@ export const companyDescription: INodeProperties[] = [
 		required: true,
 		displayOptions: { show: { resource: ['company'], operation: ['search'] } },
 		default: '',
-		placeholder: 'tesco',
+		placeholder: 'rebellion developments',
 		description: 'Company name or number to search for',
 	},
 ];

@@ -263,16 +263,16 @@ def step_credential(t):
 
 def step_actions(t):
     pg = t.pg
-    t.caption("4/5  Common actions - Search: 'tesco'")
-    t.click(pg.get_by_placeholder("tesco"), after=0.2)
-    t.type("tesco")
+    t.caption("4/5  Common actions - Search: 'rebellion developments'")
+    t.click(pg.get_by_placeholder("rebellion developments"), after=0.2)
+    t.type("rebellion developments")
     t.wait(1.3)
     t.execute_step(hold=3.5)
     t.mark("search done")
 
-    t.caption("4/5  Get Everything (profile, directors, PSC, financials, ECCTA in one call) - Tesco PLC")
+    t.caption("4/5  Get Everything (profile, directors, PSC, financials, ECCTA in one call) - Rebellion Developments")
     t.pick_operation("Get Everything")
-    t.set_field("parameter-input-companyNumber", "00445790")
+    t.set_field("parameter-input-companyNumber", "02770940")
     t.execute_step(hold=3.0)
     t.scroll_output(700, 2.0)
     t.mark("get everything done")
