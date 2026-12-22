@@ -9,7 +9,7 @@ import type {
 	INodeProperties,
 } from 'n8n-workflow';
 
-import { TRIAL_DAYS } from './trial';
+import { TRIAL_CALLS, TRIAL_DAYS } from './trial';
 
 export class RegistrumApi implements ICredentialType {
 	name = 'registrumApi';
@@ -46,7 +46,7 @@ export class RegistrumApi implements ICredentialType {
 			default: '',
 			displayOptions: { show: { authMode: ['email'] } },
 			description:
-				`We email you a confirmation link. Every endpoint is included for ${TRIAL_DAYS} days, then the key stays free for light use. Each save sends a fresh link.`,
+				`We email you a confirmation link. Every endpoint is included for ${TRIAL_DAYS} days or ${TRIAL_CALLS} calls, then the key stays free for light use. Each save sends a fresh link.`,
 		},
 		{
 			displayName: 'API Key',
