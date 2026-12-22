@@ -1,3 +1,8 @@
+## 0.2.3
+
+- New keys now get 14 days or 500 calls of full access, whichever comes first, then stay free
+  for light use. Keys created before 22 December 2026 keep the terms they started with.
+
 ## 0.2.1
 
 No functional change. The tests no longer import `node:fs`/`node:path` or use `__dirname`
