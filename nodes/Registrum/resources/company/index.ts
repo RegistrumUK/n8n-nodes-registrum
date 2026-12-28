@@ -156,4 +156,21 @@ export const companyDescription: INodeProperties[] = [
 		placeholder: 'rebellion developments',
 		description: 'Company name or number to search for',
 	},
+	{
+		displayName: 'Read Scanned Accounts',
+		name: 'readScannedAccounts',
+		type: 'boolean',
+		displayOptions: { show: { resource: ['company'], operation: ['financials'] } },
+		default: false,
+		description:
+			'Whether to have AI read the figures when the latest accounts are a scanned PDF. Needs a trial, Pro or Enterprise key: with any other key, every request fails while this is on. Costs 3 credits when a scan is read, otherwise the usual 1; a scan that cannot be read is free.',
+		routing: {
+			send: {
+				type: 'query',
+				property: 'scanned',
+				// Undefined when off, so the request carries no scanned parameter at all
+				value: '={{ $value || undefined }}',
+			},
+		},
+	},
 ];

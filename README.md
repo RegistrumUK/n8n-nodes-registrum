@@ -47,7 +47,7 @@ All operations are on the **Company** resource.
 | Get Director Network | Companies connected to this one through shared officers |
 | Get Owners | Persons with significant control, with natures of control decoded |
 | Get Ownership Chain | Corporate owners followed through holding companies to individuals |
-| Get Financials | Accounts parsed from the filed iXBRL |
+| Get Financials | Accounts parsed from the filed iXBRL, or [read from a scan](#read-scanned-accounts) |
 | Get Identity Verification Status | Who has verified under ECCTA, and the per-person deadline for those who have not |
 
 Company numbers are zero-padded for you, so `2770940` and `02770940` both work.
@@ -72,6 +72,40 @@ invented the precision.
 4. Write the result back.
 
 One Registrum call per company, whatever you do with the result.
+
+## Read scanned accounts
+
+Some companies file their accounts as a scan. For those, **Get Financials** returns
+`available: false` with `unavailable_reason: "image_pdf"`. Turn on **Read Scanned Accounts** and
+the figures are read from the scan with AI.
+
+- It needs a trial, Pro or Enterprise key. With any other key, every request fails with a 403
+  `PLAN_REQUIRED` error while the option is on.
+- It costs 3 credits when a scan is read, otherwise the usual 1. A scan that cannot be read is
+  free. Accounts that are not scans are not affected.
+- The first read of a filing takes a few seconds. If it takes too long for one request, the answer
+  has `available: false` and `retry_after_seconds`; the same request then returns the figures.
+
+### Example: check a list of companies
+
+1. **Manual Trigger**.
+2. **Code** node, to supply the company numbers (or read them from a sheet or database):
+
+   ```js
+   return ['02770940', '00445790'].map((company_number) => ({ json: { company_number } }));
+   ```
+
+3. **Registrum → Get Financials**, with Company Number set to `{{ $json.company_number }}` and
+   **Read Scanned Accounts** turned on.
+4. **If** node, "were figures returned?": Boolean, `{{ $json.data.available !== false }}` is true.
+   Accounts that are not scans carry no `available` field, so do not test for `=== true`.
+5. On the true branch, a second **If** node, "can they be used unchecked?":
+   `{{ $json.data.data_quality.source !== 'scanned_pdf_ai' || $json.data.data_quality.arithmetic_check === 'passed' }}`
+   is true. Send the rest to someone to compare with the filing: `arithmetic_check` is `failed`
+   when a total does not add up, and `not_checkable` when too few totals are printed to tell.
+6. On the false branch of step 4, `{{ $json.data.unavailable_reason }}` says why there are no
+   figures. If `{{ $json.data.retry_after_seconds }}` is set, add a **Wait** node for that long and
+   run **Get Financials** again with Company Number `{{ $json.data.company_number }}`.
 
 ## Compatibility
 
