@@ -79,7 +79,7 @@ Some companies file their accounts as a scan. For those, **Get Financials** retu
 `available: false` with `unavailable_reason: "image_pdf"`. Turn on **Read Scanned Accounts** and
 the figures are read from the scan with AI.
 
-- It needs a trial, Pro or Enterprise key. With any other key, every request fails with a 403
+- It needs a trial, Accounts, Pro or Enterprise key. With any other key, every request fails with a 403
   `PLAN_REQUIRED` error while the option is on.
 - It costs 3 credits when a scan is read, otherwise the usual 1. A scan that cannot be read is
   free. Accounts that are not scans are not affected.

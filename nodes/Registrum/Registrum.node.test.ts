@@ -163,7 +163,7 @@ describe('read scanned accounts option', () => {
 	});
 
 	it('tells the user which keys it needs and what it costs', () => {
-		expect(option!.description).toMatch(/trial, Pro or Enterprise/);
+		expect(option!.description).toMatch(/trial, Accounts, Pro or Enterprise/);
 		expect(option!.description).toMatch(/3 credits/);
 	});
 

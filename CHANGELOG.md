@@ -1,3 +1,8 @@
+## 0.3.1
+
+No functional change. **Read Scanned Accounts** also works with the new Accounts plan, and the
+option now says so.
+
 ## 0.3.0
 
 - **Get Financials** has a new **Read Scanned Accounts** option, off by default. When on, the
