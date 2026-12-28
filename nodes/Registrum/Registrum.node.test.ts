@@ -139,3 +139,44 @@ describe('build config', () => {
 		expect(options.tsBuildInfoFile).toBeUndefined();
 	});
 });
+
+describe('read scanned accounts option', () => {
+	const option = description.properties.find((p) => p.name === 'readScannedAccounts');
+
+	it('is a switch on Get Financials only, off unless the user turns it on', () => {
+		expect(option, 'no readScannedAccounts field').toBeTruthy();
+		expect(option!.type).toBe('boolean');
+		expect(option!.default).toBe(false);
+		expect(option!.displayOptions?.show).toEqual({
+			resource: ['company'],
+			operation: ['financials'],
+		});
+	});
+
+	it('sends scanned=true when on, and no scanned parameter at all when off', () => {
+		// undefined, not false: n8n applies `send` even when the switch is off, and
+		// the HTTP client drops an undefined query parameter. A plain `$value` would
+		// add scanned=false to every request existing workflows already make.
+		expect(option!.routing).toEqual({
+			send: { type: 'query', property: 'scanned', value: '={{ $value || undefined }}' },
+		});
+	});
+
+	it('tells the user which keys it needs and what it costs', () => {
+		expect(option!.description).toMatch(/trial, Pro or Enterprise/);
+		expect(option!.description).toMatch(/3 credits/);
+	});
+
+	it('sets no request timeout short enough to cut off a scan being read', () => {
+		// n8n applies 300 seconds when the node sets none. A first read of a scan
+		// can take around 20 seconds to answer.
+		const operations = description.properties
+			.filter((p) => p.name === 'operation')
+			.flatMap((p) => p.options ?? []) as Array<{ routing?: { request?: { timeout?: number } } }>;
+		const timeouts = [description.requestDefaults, ...operations.map((o) => o.routing?.request)]
+			.map((request) => (request as { timeout?: number } | undefined)?.timeout)
+			.filter((timeout) => timeout !== undefined);
+
+		for (const timeout of timeouts) expect(timeout).toBeGreaterThan(25_000);
+	});
+});

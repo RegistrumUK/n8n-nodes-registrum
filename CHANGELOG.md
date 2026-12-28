@@ -1,3 +1,9 @@
+## 0.3.0
+
+- **Get Financials** has a new **Read Scanned Accounts** option, off by default. When on, the
+  figures of a company that filed a scan are read with AI. It needs a trial, Pro or Enterprise key
+  and costs 3 credits when a scan is read. Existing workflows send the same request as before.
+
 ## 0.2.3
 
 - New keys now get 14 days or 500 calls of full access, whichever comes first, then stay free
