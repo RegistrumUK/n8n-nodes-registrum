@@ -164,7 +164,7 @@ describe('read scanned accounts option', () => {
 
 	it('tells the user which keys it needs and what it costs', () => {
 		expect(option!.description).toMatch(/trial, Accounts, Pro or Enterprise/);
-		expect(option!.description).toMatch(/3 credits/);
+		expect(option!.description).toMatch(/1 credit, like any other/);
 	});
 
 	it('sets no request timeout short enough to cut off a scan being read', () => {

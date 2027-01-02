@@ -81,7 +81,7 @@ the figures are read from the scan with AI.
 
 - It needs a trial, Accounts, Pro or Enterprise key. With any other key, every request fails with a 403
   `PLAN_REQUIRED` error while the option is on.
-- It costs 3 credits when a scan is read, otherwise the usual 1. A scan that cannot be read is
+- It costs 1 credit, like any other company. A scan that cannot be read is
   free. Accounts that are not scans are not affected.
 - The first read of a filing takes a few seconds. If it takes too long for one request, the answer
   has `available: false` and `retry_after_seconds`; the same request then returns the figures.

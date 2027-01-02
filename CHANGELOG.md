@@ -1,3 +1,7 @@
+## 0.3.2
+
+No functional change. Reading a scan now costs 1 credit instead of 3, and the option says so.
+
 ## 0.3.1
 
 No functional change. **Read Scanned Accounts** also works with the new Accounts plan, and the

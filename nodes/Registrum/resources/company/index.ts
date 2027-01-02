@@ -163,7 +163,7 @@ export const companyDescription: INodeProperties[] = [
 		displayOptions: { show: { resource: ['company'], operation: ['financials'] } },
 		default: false,
 		description:
-			'Whether to have AI read the figures when the latest accounts are a scanned PDF. Needs a trial, Accounts, Pro or Enterprise key: with any other key, every request fails while this is on. Costs 3 credits when a scan is read, otherwise the usual 1; a scan that cannot be read is free.',
+			'Whether to have AI read the figures when the latest accounts are a scanned PDF. Needs a trial, Accounts, Pro or Enterprise key: with any other key, every request fails while this is on. Costs 1 credit, like any other company; a scan that cannot be read is free.',
 		routing: {
 			send: {
 				type: 'query',
